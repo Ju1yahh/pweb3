@@ -2,6 +2,11 @@ from flask import Flask, render_template, request, redirect
 import aluno_service
 import curso_service
 
+from flask import Flask, render_template, request, redirect
+
+import professor_service
+import disciplina_service
+
 app = Flask(__name__)
 
 
@@ -75,6 +80,74 @@ def salvar_curso():
         curso_service.cadastrar(nome, area)
 
     return redirect("/curso/")
+
+@app.route("/professor/")
+def listar_professores():
+
+    professores = professor_service.listar()
+
+    return render_template(
+        "professor/listar.html",
+        professores=professores
+    )
+
+
+@app.route("/professor/novo")
+def novo_professor():
+
+    return render_template(
+        "professor/form.html"
+    )
+
+
+@app.route("/professor/salvar", methods=["POST"])
+def salvar_professor():
+
+    nome = request.form["nome"]
+    email = request.form["email"]
+    titulacao = request.form["titulacao"]
+
+    professor_service.cadastrar(
+        nome, email, titulacao
+    )
+
+    return redirect("/professor/")
+
+@app.route("/disciplina/")
+def listar_disciplinas():
+
+    disciplinas = disciplina_service.listar()
+
+    return render_template(
+        "disciplina/listar.html",
+        disciplinas=disciplinas
+    )
+
+
+@app.route("/disciplina/novo")
+def novo_disciplina():
+
+    return render_template(
+        "disciplina/form.html"
+    )
+
+
+@app.route("/disciplina/salvar", methods=["POST"])
+def salvar_disciplina():
+
+    nome = request.form["nome"]
+    carga_horaria = request.form["carga_horaria"]
+    semestre = request.form["semestre"]
+
+    disciplina_service.cadastrar(
+        nome, carga_horaria, semestre
+    )
+
+    return redirect("/disciplina/")
+
+
+
+
 
 
 # deve ficar no final do arquivo sempre

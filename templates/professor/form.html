@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Novo professor</h1>
+    
+    <form action="/professor/salvar" method="POST">
+
+    <label>Nome:</label>
+    <input type="text" name="nome" required>
+
+    <label>E-mail:</label>
+    <input type="email" name="email" required>
+
+    <label>Titulação:</label>
+    <input type="text" name="titulacao" required>
+
+    <button type="submit">Salvar</button>
+
+    <a href="/professor/">Cancelar</a>
+
+</form>
+</body>
+</html>
