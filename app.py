@@ -83,9 +83,7 @@ def salvar_curso():
 
 @app.route("/professor/")
 def listar_professores():
-
     professores = professor_service.listar()
-
     return render_template(
         "professor/listar.html",
         professores=professores

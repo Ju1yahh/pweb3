@@ -6,34 +6,36 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Professores</h1>
+  <h1>Lista de Professores</h1>
 
-<a href="/professor/novo">Novo professor</a>
-<a href="/">Voltar ao início</a>
+<a href="/professor/novo">Novo Professor</a>
 
-<table>
-    <tr>
-        <th>Id</th>
-        <th>Nome</th>
-        <th>E-mail</th>
-        <th>Titulação</th>
-    </tr>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Titulação</th>
+        </tr>
+    </thead>
 
-    {% for professor in professores %}
-    <tr>
-        <td>{{ professor.id }}</td>
-        <td>{{ professor.nome }}</td>
-        <td>{{ professor.email }}</td>
-        <td>{{ professor.titulacao }}</td>
-    </tr>
-
-    {% else %}
-    <tr>
-        <td colspan="4">Nenhum professor cadastrado.</td>
-    </tr>
-    {% endfor %}
+    <tbody>
+        {% for professor in professores %}
+        <tr>
+            <td>{{ professor.id }}</td>
+            <td>{{ professor.nome }}</td>
+            <td>{{ professor.email }}</td>
+            <td>{{ professor.titulacao }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">Nenhum professor cadastrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
 </table>
 
-<p>Total: {{ professores|length }} professor(es)</p>
+<a href="/">Voltar ao início</a>
 </body>
 </html>
