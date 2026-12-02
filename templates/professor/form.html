@@ -12,8 +12,11 @@
 
     <form action="/professor/salvar" method="POST">
 
+    <div class="mb-3"    >
     <label>Nome:</label>
-    <input type="text" name="nome" required>
+    <input type="text" name="nome" 
+            value="{{professor.nome if aluno else ''}}"required>
+    </div>
 
     <label>E-mail:</label>
     <input type="email" name="email" required>
