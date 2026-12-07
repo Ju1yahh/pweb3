@@ -133,12 +133,13 @@ def novo_disciplina():
 @app.route("/disciplina/salvar", methods=["POST"])
 def salvar_disciplina():
 
+    id = request.form('id')
     nome = request.form["nome"]
     carga_horaria = request.form["carga_horaria"]
     semestre = request.form["semestre"]
 
     disciplina_service.cadastrar(
-        nome, carga_horaria, semestre
+        id, nome, carga_horaria, semestre
     )
 
     return redirect("/disciplina/")
