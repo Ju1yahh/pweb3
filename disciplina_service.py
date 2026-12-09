@@ -49,7 +49,7 @@ def buscar(id_disciplina):
             return disciplina
     return None
 
-def editar(id_disciplina, nome, area, carga_horaria, semestre):
+def editar(id_disciplina, nome, carga_horaria, semestre):
     disciplina = buscar(id_disciplina)
     if disciplina is not None:
         disciplina["nome"] = nome
