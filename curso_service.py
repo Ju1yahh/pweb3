@@ -29,3 +29,16 @@ def cadastrar(nome, area):
     curso = {"id": novo_id, "nome": nome, "area": area}
     lista_curso.append(curso)
     return curso
+
+def buscar(id_curso):
+    for curso in lista_curso:
+        if curso["id"] == id_curso:
+            return curso
+    return None
+
+def editar(id_curso, nome, area):
+    curso = buscar(id_curso)
+    if curso is not None:
+        curso["nome"] = nome
+        curso["area"] = area
+    return curso
