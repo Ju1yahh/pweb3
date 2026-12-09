@@ -57,3 +57,10 @@ def editar(id_disciplina, nome, carga_horaria, semestre):
         disciplina["semestre"] = semestre
 
     return disciplina
+
+def remover(id_disciplina):
+    disciplina = buscar(id_disciplina)
+    if disciplina is not None:
+        lista_disciplina.remove(disciplina)
+    return disciplina
+

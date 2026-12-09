@@ -179,11 +179,27 @@ def salvar_disciplina():
 
     return redirect("/disciplina/")
 
-
 @app.route("/aluno/<int:id_aluno>/remover", methods=["POST"])
 def remover_aluno(id_aluno):
     aluno_service.remover(id_aluno)
     return redirect("/aluno/")
+
+@app.route("/curso/<int:curso>/remover", methods=["POST"])
+def remover_curso(id_aluno):
+    curso_service.remover(id_curso)
+    return redirect("/curso/")
+
+@app.route("/professor/<int:id_professor>/remover", methods=["POST"])
+def remover_professor(id_professor):
+    professor_service.remover(id_professor)
+    return redirect("/professor/")
+
+@app.route("/disciplina/<int:id_disciplina>/remover", methods=["POST"])
+def remover_disciplina(id_disciplina):
+    disciplina_service.remover(id_disciplina)
+    return redirect("/disciplina/")
+
+
 
 
 # deve ficar no final do arquivo sempre

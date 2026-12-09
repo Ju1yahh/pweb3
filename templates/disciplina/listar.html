@@ -46,6 +46,9 @@
                     <td>{{ disciplina.semestre }}</td>
                     <td>
                         <a href="/disciplina/{{ disciplina.id}}/editar" class="btn-outline-primary btn-sm">Editar</a>
+                         <form action ="/disciplina/{{ disciplina.id }}/remover" method="post" class="d-inline"
+                      onsubmit="return confirm('Confirma  a remoção')">
+                  <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button>
                     </td>
                 </tr>
                 {% else %}
