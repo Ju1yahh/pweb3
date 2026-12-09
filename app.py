@@ -1,9 +1,7 @@
+
 from flask import Flask, render_template, request, redirect
 import aluno_service
 import curso_service
-
-from flask import Flask, render_template, request, redirect
-
 import professor_service
 import disciplina_service
 
@@ -24,27 +22,33 @@ def sobre():
 def ola(nome):
     return render_template("ola.html", nome=nome)
 
+
 @app.route("/idade/<int:idade>")
 def idade(idade):
     return render_template("idade.html", idade=idade)
 
+
 @app.route("/disciplinas")
 def disciplinas():
-    lista = ["Progamação Web", "Banco de Dados", "Redes", "Inglês Técnico"]
+    lista = ["Programação Web", "Banco de Dados", "Redes", "Inglês Técnico"]
     return render_template("disciplinas.html", disciplinas=lista)
+
 
 @app.route("/tabuada/<int:n>")
 def tabuada(n):
     return render_template("tabuada.html", n=n)
+
 
 @app.route("/aluno/")
 def listar_aluno():
     alunos = aluno_service.listar()
     return render_template("aluno/listar.html", alunos=alunos)
 
+
 @app.route("/aluno/novo")
 def novo_aluno():
     return render_template("aluno/form.html", aluno=None)
+
 
 @app.route("/aluno/<int:id_aluno>/editar")
 def editar_aluno(id_aluno):
@@ -52,6 +56,7 @@ def editar_aluno(id_aluno):
     if aluno is None:
         return redirect("/aluno/")
     return render_template("aluno/form.html", aluno=aluno)
+
 
 @app.route("/aluno/salvar", methods=["POST"])
 def salvar_aluno():
@@ -67,14 +72,17 @@ def salvar_aluno():
 
     return redirect("/aluno/")
 
+
 @app.route("/curso/")
 def listar_cursos():
     cursos = curso_service.listar()
     return render_template("curso/listar.html", cursos=cursos)
 
+
 @app.route("/curso/novo")
 def novo_curso():
     return render_template("curso/form.html", curso=None)
+
 
 @app.route("/curso/<int:id_curso>/editar")
 def editar_curso(id_curso):
@@ -82,6 +90,7 @@ def editar_curso(id_curso):
     if curso is None:
         return redirect("/curso/")
     return render_template("curso/form.html", curso=curso)
+
 
 @app.route("/curso/salvar", methods=["POST"])
 def salvar_curso():
@@ -91,8 +100,11 @@ def salvar_curso():
 
     if id_curso == "":
         curso_service.cadastrar(nome, area)
+    else:
+        curso_service.editar(int(id_curso), nome, area)
 
     return redirect("/curso/")
+
 
 @app.route("/professor/")
 def listar_professores():
@@ -105,10 +117,8 @@ def listar_professores():
 
 @app.route("/professor/novo")
 def novo_professor():
+    return render_template("professor/form.html", professor=None)
 
-    return render_template(
-        "professor/form.html"
-    )
 
 @app.route("/professor/<int:id_professor>/editar")
 def editar_professor(id_professor):
@@ -117,24 +127,25 @@ def editar_professor(id_professor):
         return redirect("/professor/")
     return render_template("professor/form.html", professor=professor)
 
+
 @app.route("/professor/salvar", methods=["POST"])
 def salvar_professor():
-
+    id_professor = request.form["id"]
     nome = request.form["nome"]
     email = request.form["email"]
     titulacao = request.form["titulacao"]
 
-    professor_service.cadastrar(
-        nome, email, titulacao
-    )
+    if id_professor == "":
+        professor_service.cadastrar(nome, email, titulacao)
+    else:
+        professor_service.editar(int(id_professor), nome, email, titulacao)
 
     return redirect("/professor/")
 
+
 @app.route("/disciplina/")
 def listar_disciplinas():
-
     disciplinas = disciplina_service.listar()
-
     return render_template(
         "disciplina/listar.html",
         disciplinas=disciplinas
@@ -143,10 +154,8 @@ def listar_disciplinas():
 
 @app.route("/disciplina/novo")
 def novo_disciplina():
+    return render_template("disciplina/form.html", disciplina=None)
 
-    return render_template(
-        "disciplina/form.html"
-    )
 
 @app.route("/disciplina/<int:id_disciplina>/editar")
 def editar_disciplina(id_disciplina):
@@ -155,63 +164,23 @@ def editar_disciplina(id_disciplina):
         return redirect("/disciplina/")
     return render_template("disciplina/form.html", disciplina=disciplina)
 
+
 @app.route("/disciplina/salvar", methods=["POST"])
 def salvar_disciplina():
-
+    id_disciplina = request.form["id"]
     nome = request.form["nome"]
     carga_horaria = request.form["carga_horaria"]
     semestre = request.form["semestre"]
 
-    disciplina_service.cadastrar(
-        nome, carga_horaria, semestre
-    )
+    if id_disciplina == "":
+        disciplina_service.cadastrar(nome, carga_horaria, semestre)
+    else:
+        disciplina_service.editar(int(id_disciplina), nome, carga_horaria, semestre)
 
     return redirect("/disciplina/")
-
-
-
-
 
 
 # deve ficar no final do arquivo sempre
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
     app.run(host="0.0.0.0", port=5000, debug=True)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
