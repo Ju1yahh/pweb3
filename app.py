@@ -180,6 +180,12 @@ def salvar_disciplina():
     return redirect("/disciplina/")
 
 
+@app.route("/aluno/<int:id_aluno>/remover", methods=["POST"])
+def remover_aluno(id_aluno):
+    aluno_service.remover(id_aluno)
+    return redirect("/aluno/")
+
+
 # deve ficar no final do arquivo sempre
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
