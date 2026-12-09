@@ -33,6 +33,7 @@
                     <th>Nome</th>
                     <th>Carga horária (h)</th>
                     <th>Semestre</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
 
@@ -43,6 +44,9 @@
                     <td>{{ disciplina.nome }}</td>
                     <td>{{ disciplina.carga_horaria }}</td>
                     <td>{{ disciplina.semestre }}</td>
+                    <td>
+                        <a href="/disciplina/{{ disciplina.id}}/editar" class="btn-outline-primary btn-sm">Editar</a>
+                    </td>
                 </tr>
                 {% else %}
                 <tr>

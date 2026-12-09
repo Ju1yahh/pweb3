@@ -33,6 +33,7 @@
                     <th>Nome</th>
                     <th>E-mail</th>
                     <th>Titulação</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
 
@@ -43,6 +44,9 @@
                     <td>{{ professor.nome }}</td>
                     <td>{{ professor.email }}</td>
                     <td>{{ professor.titulacao }}</td>
+                    <td>
+                        <a href="/professor/{{ professor.id}}/editar" class="btn-outline-primary btn-sm">Editar</a>
+                    </td>
                 </tr>
                 {% else %}
                 <tr>
