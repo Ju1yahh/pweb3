@@ -185,7 +185,7 @@ def remover_aluno(id_aluno):
     return redirect("/aluno/")
 
 @app.route("/curso/<int:curso>/remover", methods=["POST"])
-def remover_curso(id_aluno):
+def remover_curso(id_curso):
     curso_service.remover(id_curso)
     return redirect("/curso/")
 
